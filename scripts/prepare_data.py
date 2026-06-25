@@ -15,7 +15,7 @@ Usage:
         --phishtank    data/raw/phishtank.csv \
         --output-dir   data/processed
 """
-from __antml:parameter name="annotations__" import annotations
+from __future__ import annotations
 import argparse, csv, json, os, re, sys
 from pathlib import Path
 

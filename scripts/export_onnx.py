@@ -7,7 +7,7 @@ Usage:
         --adapter outputs/privashield/lora_adapter \
         --output  outputs/privashield/model_int8.onnx
 """
-from __antml:parameter name="annotations__" import annotations
+from __future__ import annotations
 import argparse, sys
 from pathlib import Path
 
