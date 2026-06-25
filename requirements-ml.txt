@@ -1,0 +1,18 @@
+# Full ML stack — install on GPU nodes / production Kubernetes
+# pip install -r requirements.txt -r requirements-ml.txt
+
+torch==2.3.0
+torchvision==0.18.0
+transformers==4.41.1
+peft==0.11.1
+sentence-transformers==3.0.0
+faiss-cpu==1.8.0          # swap to faiss-gpu on CUDA nodes
+opacus==1.4.1
+onnx==1.16.0
+onnxruntime==1.18.0
+optimum==1.19.2
+bitsandbytes==0.43.1
+flwr[simulation]==1.9.0
+datasets==2.19.1
+accelerate==0.30.1
+mlflow==2.13.0
