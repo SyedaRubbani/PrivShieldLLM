@@ -10,6 +10,15 @@ router = APIRouter()
 settings = get_settings()
 
 
+class SecureAggregationSchema(BaseModel):
+    enabled: bool
+    protocol: str = "secagg+"
+    num_shares: int
+    reconstruction_threshold: int
+    clipping_range: float
+    quantization_range: int
+
+
 class FederationStatusResponse(BaseModel):
     mode: str
     server_host: str
@@ -18,6 +27,7 @@ class FederationStatusResponse(BaseModel):
     num_rounds: int
     privacy_epsilon: float
     privacy_delta: float
+    secure_aggregation: SecureAggregationSchema
     status: str
 
 
@@ -31,5 +41,12 @@ async def federation_status() -> FederationStatusResponse:
         num_rounds=settings.fl_num_rounds,
         privacy_epsilon=settings.fl_privacy_epsilon,
         privacy_delta=settings.fl_privacy_delta,
+        secure_aggregation=SecureAggregationSchema(
+            enabled=settings.fl_secagg_enabled,
+            num_shares=settings.fl_secagg_num_shares,
+            reconstruction_threshold=settings.fl_secagg_reconstruction_threshold,
+            clipping_range=settings.fl_secagg_clipping_range,
+            quantization_range=settings.fl_secagg_quantization_range,
+        ),
         status="configured" if not settings.demo_mode else "demo_stub",
     )

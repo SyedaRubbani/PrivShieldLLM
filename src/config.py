@@ -9,7 +9,7 @@ import secrets
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field, field_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -48,10 +48,46 @@ class Settings(BaseSettings):
     # ── Federation ────────────────────────────────────────────────────────
     fl_server_host: str = "0.0.0.0"
     fl_server_port: int = 8080
-    fl_min_clients: int = 2
+    fl_min_clients: int = 3
     fl_num_rounds: int = 10
     fl_privacy_epsilon: float = 5.0
     fl_privacy_delta: float = 1e-5
+
+    # ── Federation: SecAgg+ ───────────────────────────────────────────────
+    # SecAgg+ masks each client's update with pairwise secret shares so the
+    # aggregator only ever recovers the sum of updates, never an individual
+    # client's contribution. num_shares/reconstruction_threshold follow
+    # Shamir's secret sharing: at least reconstruction_threshold clients must
+    # cooperate to reconstruct a dropped client's mask, and up to
+    # (num_shares - reconstruction_threshold) clients may drop out per round
+    # without stalling aggregation. Flower requires an integer num_shares > 2
+    # (2-party sharing is degenerate) and reconstruction_threshold strictly
+    # less than num_shares; num_shares can never exceed fl_min_clients.
+    # Defaults (3/2) give one client's worth of dropout tolerance; raise both
+    # fl_min_clients and fl_secagg_num_shares together in production (e.g.
+    # 7/4) for more.
+    fl_secagg_enabled: bool = True
+    fl_secagg_num_shares: int = 3
+    fl_secagg_reconstruction_threshold: int = 2
+    fl_secagg_clipping_range: float = 8.0
+    fl_secagg_quantization_range: int = 4_194_304
+    # Flower's default modulus_range (2**32) overflows numpy's platform-default
+    # int dtype in RandomState.randint on Windows (`long` is 32-bit there,
+    # 64-bit on Linux/macOS) — "high is out of bounds for int32". 2**30 keeps
+    # every masked value within signed int32 range on every platform while
+    # staying a power of 2 well above quantization_range, as Flower requires.
+    fl_secagg_modulus_range: int = 1_073_741_824
+    fl_secagg_timeout: float = 30.0
+
+    @field_validator("fl_secagg_num_shares")
+    @classmethod
+    def num_shares_must_be_positive(cls, v: int) -> int:
+        if v <= 2:
+            raise ValueError(
+                "fl_secagg_num_shares must be > 2 (Flower treats an integer "
+                "num_shares of 1 or 2 as degenerate secret sharing)"
+            )
+        return v
 
     # ── MLflow ────────────────────────────────────────────────────────────
     mlflow_tracking_uri: str = ""
@@ -63,6 +99,24 @@ class Settings(BaseSettings):
         if v <= 0:
             raise ValueError("Privacy epsilon must be > 0")
         return v
+
+    @model_validator(mode="after")
+    def secagg_thresholds_must_be_consistent(self) -> "Settings":
+        if not self.fl_secagg_enabled:
+            return self
+        if self.fl_secagg_reconstruction_threshold < 2:
+            raise ValueError("fl_secagg_reconstruction_threshold must be >= 2")
+        if self.fl_secagg_reconstruction_threshold >= self.fl_secagg_num_shares:
+            raise ValueError(
+                "fl_secagg_reconstruction_threshold must be strictly less than "
+                "fl_secagg_num_shares"
+            )
+        if self.fl_secagg_num_shares > self.fl_min_clients:
+            raise ValueError(
+                "fl_secagg_num_shares cannot exceed fl_min_clients — SecAgg+ needs "
+                "at least num_shares clients participating each round"
+            )
+        return self
 
     @property
     def is_full_ml(self) -> bool:

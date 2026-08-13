@@ -129,6 +129,8 @@ async def test_federation_status(client):
     assert resp.status_code == 200
     data = resp.json()
     assert data["privacy_epsilon"] == 5.0
+    assert data["secure_aggregation"]["enabled"] is True
+    assert data["secure_aggregation"]["protocol"] == "secagg+"
 
 
 @pytest.mark.asyncio

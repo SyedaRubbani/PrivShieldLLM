@@ -1,13 +1,24 @@
 """
-FederatedLearningServer — Flower FedProx with privacy budget tracking.
+FederatedLearningServer — Flower FedProx + SecAgg+ with privacy budget
+tracking.
 
-Usage (production):
+Usage (local / simulation / CI):
     server = FederatedLearningServer(settings)
-    server.start()   # blocks; run in separate process
+    server.start()   # blocks; runs a Flower simulation in-process
+
+Usage (production, multi-host):
+    Build the ServerApp/ClientApp via `build_server_app()` /
+    `FederatedClient.build_client_app()` and deploy them behind Flower's
+    `flower-superlink` following Flower's current deployment docs — see
+    DEPLOYMENT.md. SecAgg+ requires Flower's message-passing Driver API, so
+    it cannot run through the legacy blocking `fl.server.start_server()`
+    call this module used previously.
 
 Architecture:
   - FedProx aggregation (proximal term μ=0.01)
-  - SecAgg+ interface (Flower built-in SecureAggregation)
+  - SecAgg+ secure-aggregation workflow (Shamir secret sharing + pairwise
+    masking): the aggregator only ever recovers the round's summed update,
+    never an individual client's contribution
   - Rényi differential privacy accountant per round
   - LoRA adapter deltas only — no raw email data transmitted
 """
@@ -60,8 +71,9 @@ class FederationState:
 
 class FederatedLearningServer:
     """
-    Flower FedProx server.  Heavy Flower imports are guarded — the class
-    can be instantiated in demo mode for status reporting without flwr installed.
+    Flower FedProx server with a SecAgg+ secure-aggregation workflow.
+    Heavy Flower imports are guarded — the class can be instantiated in
+    demo mode for status reporting without flwr installed.
     """
 
     def __init__(self, settings: Settings) -> None:
@@ -72,16 +84,21 @@ class FederatedLearningServer:
             delta=settings.fl_privacy_delta,
         )
 
-    def start(self) -> None:
-        """Start Flower server — blocks until all rounds complete."""
-        try:
-            import flwr as fl
-            from flwr.server.strategy import FedProx
-        except ImportError:
-            log.error("federation.flwr_not_installed")
-            raise
+    def secagg_kwargs(self) -> dict[str, Any]:
+        """SecAgg+ workflow parameters derived from settings (no Flower import needed)."""
+        return {
+            "num_shares": self.settings.fl_secagg_num_shares,
+            "reconstruction_threshold": self.settings.fl_secagg_reconstruction_threshold,
+            "clipping_range": self.settings.fl_secagg_clipping_range,
+            "quantization_range": self.settings.fl_secagg_quantization_range,
+            "modulus_range": self.settings.fl_secagg_modulus_range,
+            "timeout": self.settings.fl_secagg_timeout,
+        }
 
-        strategy = FedProx(
+    def _build_strategy(self):
+        from flwr.server.strategy import FedProx
+
+        return FedProx(
             fraction_fit=1.0,
             fraction_evaluate=1.0,
             min_fit_clients=self.settings.fl_min_clients,
@@ -93,17 +110,88 @@ class FederatedLearningServer:
             fit_metrics_aggregation_fn=self._aggregate_fit_metrics,
         )
 
+    def _build_workflow(self):
+        """
+        Wrap the default fit workflow with SecAgg+ so `FedProx.aggregate_fit`
+        only ever sees the cryptographically unmasked *sum* of clients'
+        updates — never an individual client's raw fit result. Disabling
+        SecAgg+ (settings.fl_secagg_enabled=False) falls back to Flower's
+        plain fit/evaluate workflow, which is only intended for local
+        debugging — never for enterprise client nodes carrying real data.
+        """
+        from flwr.server.workflow import DefaultWorkflow, SecAggPlusWorkflow
+
+        if not self.settings.fl_secagg_enabled:
+            log.warning("federation.secagg_disabled")
+            return DefaultWorkflow()
+
+        return DefaultWorkflow(fit_workflow=SecAggPlusWorkflow(**self.secagg_kwargs()))
+
+    def build_server_app(self):
+        """
+        Build the flwr `ServerApp` used for both simulation (`start()`) and
+        production multi-host deployment behind `flower-superlink`.
+
+        flwr==1.9.0's `ServerApp` has no `workflow=`/`server_fn=` constructor
+        argument — attaching a non-default workflow (required for SecAgg+)
+        means registering a custom `@app.main()` function that builds a
+        `LegacyContext` (strategy + config + client manager) and runs the
+        workflow against it directly, per Flower's SecAgg+ example for this
+        release.
+        """
+        try:
+            from flwr.common import Context, RecordSet
+            from flwr.server import Driver, LegacyContext, ServerApp, ServerConfig, SimpleClientManager
+        except ImportError:
+            log.error("federation.flwr_not_installed")
+            raise
+
+        app = ServerApp()
+
+        @app.main()
+        def main(driver: Driver, context: Context) -> None:
+            legacy_context = LegacyContext(
+                state=RecordSet(),
+                config=ServerConfig(num_rounds=self.settings.fl_num_rounds),
+                strategy=self._build_strategy(),
+                client_manager=SimpleClientManager(),
+            )
+            workflow = self._build_workflow()
+            workflow(driver, legacy_context)
+
+        return app
+
+    def start(self) -> None:
+        """
+        Run a federation locally via Flower's simulation engine — used for
+        demos, smoke tests, and CI, where all "clients" run as in-process
+        supernodes. Production deployments spanning real enterprise nodes
+        should deploy `build_server_app()` / `FederatedClient.build_client_app()`
+        behind `flower-superlink` instead of calling this directly — see
+        DEPLOYMENT.md.
+        """
+        try:
+            from flwr.simulation import run_simulation
+        except ImportError:
+            log.error("federation.flwr_not_installed")
+            raise
+
+        server_app = self.build_server_app()
+        client_app = FederatedClient(
+            self.settings, client_id="simulation"
+        ).build_client_app()
+
         log.info(
-            "federation.server_starting",
-            host=self.settings.fl_server_host,
-            port=self.settings.fl_server_port,
+            "federation.simulation_starting",
+            num_supernodes=self.settings.fl_min_clients,
             rounds=self.settings.fl_num_rounds,
+            secagg_enabled=self.settings.fl_secagg_enabled,
         )
 
-        fl.server.start_server(
-            server_address=f"{self.settings.fl_server_host}:{self.settings.fl_server_port}",
-            config=fl.server.ServerConfig(num_rounds=self.settings.fl_num_rounds),
-            strategy=strategy,
+        run_simulation(
+            server_app=server_app,
+            client_app=client_app,
+            num_supernodes=self.settings.fl_min_clients,
         )
 
     def _fit_config(self, server_round: int) -> dict[str, Any]:
@@ -149,9 +237,14 @@ class FederatedLearningServer:
         }
 
     def status(self) -> dict:
+        secure_aggregation: dict[str, Any] = {"enabled": self.settings.fl_secagg_enabled}
+        if self.settings.fl_secagg_enabled:
+            secure_aggregation["protocol"] = "secagg+"
+            secure_aggregation.update(self.secagg_kwargs())
         return {
             "round": self.state.round_number,
             "privacy_budget": self.state.budget.to_dict(),
+            "secure_aggregation": secure_aggregation,
         }
 
 
@@ -159,6 +252,9 @@ class FederatedClient:
     """
     Flower client — runs on each enterprise node.
     Only LoRA adapter deltas are transmitted; no raw email leaves the client.
+    When SecAgg+ is enabled, `secaggplus_mod` masks this node's fit update
+    with pairwise secret shares before it leaves the process, so even a
+    compromised aggregator only ever recovers the round's summed update.
     """
 
     def __init__(self, settings: Settings, client_id: str) -> None:
@@ -166,7 +262,7 @@ class FederatedClient:
         self.client_id = client_id
 
     def get_flower_client(self):
-        """Return a configured flwr.client.NumPyClient instance."""
+        """Return a configured flwr.client.NumPyClient instance (unmasked — for legacy/local use)."""
         try:
             import flwr as fl
         except ImportError:
@@ -194,6 +290,31 @@ class FederatedClient:
                 return loss, client_self._local_dataset_size(), metrics
 
         return _PhishingClient()
+
+    def _secagg_mods(self) -> list:
+        """Mod chain for this client — only imports flwr when SecAgg+ is enabled."""
+        if not self.settings.fl_secagg_enabled:
+            return []
+        from flwr.client.mod import secaggplus_mod
+
+        return [secaggplus_mod]
+
+    def build_client_app(self):
+        """
+        Build the flwr `ClientApp` used for both simulation and production
+        deployment. `secaggplus_mod` intercepts the fit round at the message
+        layer and runs the SecAgg+ masking protocol with peer clients before
+        this node's `NumPyClient.fit()` result is sent anywhere.
+        """
+        try:
+            from flwr.client import ClientApp
+        except ImportError:
+            raise RuntimeError("flwr not installed — run: pip install flwr")
+
+        def client_fn(context):
+            return self.get_flower_client().to_client()
+
+        return ClientApp(client_fn=client_fn, mods=self._secagg_mods())
 
     def _get_lora_weights(self) -> list:
         """Extract LoRA adapter weights — stub returns empty list."""
