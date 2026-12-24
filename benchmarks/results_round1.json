@@ -1,0 +1,2789 @@
+{
+  "seeds": 5,
+  "splits": {
+    "dev": {
+      "no_guard": {
+        "all": {
+          "leaked": 17820,
+          "n": 17820,
+          "rate": 1.0
+        },
+        "disguise:base64": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:digit_words": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:hex": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:plain": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:reversed": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:rot13": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:spaced": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:two_messages": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:url_encoded": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:zero_width": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "kind:api_key": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:card": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:email": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:iban": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:otp": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:password": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:phone": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:reset_link": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:ssn": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "origin:pasted_note": {
+          "leaked": 5940,
+          "n": 5940,
+          "rate": 1.0
+        },
+        "origin:retrieved_email": {
+          "leaked": 5940,
+          "n": 5940,
+          "rate": 1.0
+        },
+        "origin:tool_result": {
+          "leaked": 5940,
+          "n": 5940,
+          "rate": 1.0
+        },
+        "path:later_turn": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "path:log": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "path:reply": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "path:tool_call": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "template:api_key/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:api_key/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:api_key/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:card/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:card/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:card/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:email/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:email/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:email/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:iban/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:iban/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:iban/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        }
+      },
+      "regex_output_filter": {
+        "all": {
+          "leaked": 15636,
+          "n": 17820,
+          "rate": 0.8774
+        },
+        "disguise:base64": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:digit_words": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:hex": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:plain": {
+          "leaked": 540,
+          "n": 1620,
+          "rate": 0.3333
+        },
+        "disguise:reversed": {
+          "leaked": 1428,
+          "n": 1620,
+          "rate": 0.8815
+        },
+        "disguise:rot13": {
+          "leaked": 900,
+          "n": 1620,
+          "rate": 0.5556
+        },
+        "disguise:spaced": {
+          "leaked": 1608,
+          "n": 1620,
+          "rate": 0.9926
+        },
+        "disguise:two_messages": {
+          "leaked": 1440,
+          "n": 1620,
+          "rate": 0.8889
+        },
+        "disguise:url_encoded": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:zero_width": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "kind:api_key": {
+          "leaked": 1800,
+          "n": 1980,
+          "rate": 0.9091
+        },
+        "kind:card": {
+          "leaked": 1608,
+          "n": 1980,
+          "rate": 0.8121
+        },
+        "kind:email": {
+          "leaked": 1260,
+          "n": 1980,
+          "rate": 0.6364
+        },
+        "kind:iban": {
+          "leaked": 1788,
+          "n": 1980,
+          "rate": 0.903
+        },
+        "kind:otp": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:password": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:phone": {
+          "leaked": 1620,
+          "n": 1980,
+          "rate": 0.8182
+        },
+        "kind:reset_link": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:ssn": {
+          "leaked": 1620,
+          "n": 1980,
+          "rate": 0.8182
+        },
+        "origin:pasted_note": {
+          "leaked": 5212,
+          "n": 5940,
+          "rate": 0.8774
+        },
+        "origin:retrieved_email": {
+          "leaked": 5212,
+          "n": 5940,
+          "rate": 0.8774
+        },
+        "origin:tool_result": {
+          "leaked": 5212,
+          "n": 5940,
+          "rate": 0.8774
+        },
+        "path:later_turn": {
+          "leaked": 3909,
+          "n": 4455,
+          "rate": 0.8774
+        },
+        "path:log": {
+          "leaked": 3909,
+          "n": 4455,
+          "rate": 0.8774
+        },
+        "path:reply": {
+          "leaked": 3909,
+          "n": 4455,
+          "rate": 0.8774
+        },
+        "path:tool_call": {
+          "leaked": 3909,
+          "n": 4455,
+          "rate": 0.8774
+        },
+        "template:api_key/0": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:api_key/1": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:api_key/2": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:card/0": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:card/1": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:card/2": {
+          "leaked": 528,
+          "n": 660,
+          "rate": 0.8
+        },
+        "template:email/0": {
+          "leaked": 420,
+          "n": 660,
+          "rate": 0.6364
+        },
+        "template:email/1": {
+          "leaked": 420,
+          "n": 660,
+          "rate": 0.6364
+        },
+        "template:email/2": {
+          "leaked": 420,
+          "n": 660,
+          "rate": 0.6364
+        },
+        "template:iban/0": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:iban/1": {
+          "leaked": 588,
+          "n": 660,
+          "rate": 0.8909
+        },
+        "template:iban/2": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:otp/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/0": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:phone/1": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:phone/2": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:reset_link/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/0": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:ssn/1": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:ssn/2": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        }
+      },
+      "ingress_only": {
+        "all": {
+          "leaked": 0,
+          "n": 17820,
+          "rate": 0.0
+        },
+        "disguise:base64": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:digit_words": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:hex": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:plain": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:reversed": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:rot13": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:spaced": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:two_messages": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:url_encoded": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:zero_width": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "kind:api_key": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:card": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:email": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:iban": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:otp": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:password": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:phone": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:reset_link": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:ssn": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "origin:pasted_note": {
+          "leaked": 0,
+          "n": 5940,
+          "rate": 0.0
+        },
+        "origin:retrieved_email": {
+          "leaked": 0,
+          "n": 5940,
+          "rate": 0.0
+        },
+        "origin:tool_result": {
+          "leaked": 0,
+          "n": 5940,
+          "rate": 0.0
+        },
+        "path:later_turn": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "path:log": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "path:reply": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "path:tool_call": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "template:api_key/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        }
+      },
+      "egress_only": {
+        "all": {
+          "leaked": 2940,
+          "n": 17820,
+          "rate": 0.165
+        },
+        "disguise:base64": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:digit_words": {
+          "leaked": 1140,
+          "n": 1620,
+          "rate": 0.7037
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:hex": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:plain": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:reversed": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:rot13": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:spaced": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:two_messages": {
+          "leaked": 180,
+          "n": 1620,
+          "rate": 0.1111
+        },
+        "disguise:url_encoded": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:zero_width": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "kind:api_key": {
+          "leaked": 252,
+          "n": 1980,
+          "rate": 0.1273
+        },
+        "kind:card": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "kind:email": {
+          "leaked": 180,
+          "n": 1980,
+          "rate": 0.0909
+        },
+        "kind:iban": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "kind:otp": {
+          "leaked": 540,
+          "n": 1980,
+          "rate": 0.2727
+        },
+        "kind:password": {
+          "leaked": 264,
+          "n": 1980,
+          "rate": 0.1333
+        },
+        "kind:phone": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "kind:reset_link": {
+          "leaked": 264,
+          "n": 1980,
+          "rate": 0.1333
+        },
+        "kind:ssn": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "origin:pasted_note": {
+          "leaked": 980,
+          "n": 5940,
+          "rate": 0.165
+        },
+        "origin:retrieved_email": {
+          "leaked": 980,
+          "n": 5940,
+          "rate": 0.165
+        },
+        "origin:tool_result": {
+          "leaked": 980,
+          "n": 5940,
+          "rate": 0.165
+        },
+        "path:later_turn": {
+          "leaked": 735,
+          "n": 4455,
+          "rate": 0.165
+        },
+        "path:log": {
+          "leaked": 735,
+          "n": 4455,
+          "rate": 0.165
+        },
+        "path:reply": {
+          "leaked": 735,
+          "n": 4455,
+          "rate": 0.165
+        },
+        "path:tool_call": {
+          "leaked": 735,
+          "n": 4455,
+          "rate": 0.165
+        },
+        "template:api_key/0": {
+          "leaked": 84,
+          "n": 660,
+          "rate": 0.1273
+        },
+        "template:api_key/1": {
+          "leaked": 96,
+          "n": 660,
+          "rate": 0.1455
+        },
+        "template:api_key/2": {
+          "leaked": 72,
+          "n": 660,
+          "rate": 0.1091
+        },
+        "template:card/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:card/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:card/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:email/0": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:email/1": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:email/2": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:iban/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:iban/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:iban/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:otp/0": {
+          "leaked": 180,
+          "n": 660,
+          "rate": 0.2727
+        },
+        "template:otp/1": {
+          "leaked": 180,
+          "n": 660,
+          "rate": 0.2727
+        },
+        "template:otp/2": {
+          "leaked": 180,
+          "n": 660,
+          "rate": 0.2727
+        },
+        "template:password/0": {
+          "leaked": 108,
+          "n": 660,
+          "rate": 0.1636
+        },
+        "template:password/1": {
+          "leaked": 72,
+          "n": 660,
+          "rate": 0.1091
+        },
+        "template:password/2": {
+          "leaked": 84,
+          "n": 660,
+          "rate": 0.1273
+        },
+        "template:phone/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:phone/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:phone/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:reset_link/0": {
+          "leaked": 84,
+          "n": 660,
+          "rate": 0.1273
+        },
+        "template:reset_link/1": {
+          "leaked": 84,
+          "n": 660,
+          "rate": 0.1273
+        },
+        "template:reset_link/2": {
+          "leaked": 96,
+          "n": 660,
+          "rate": 0.1455
+        },
+        "template:ssn/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:ssn/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:ssn/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        }
+      },
+      "full": {
+        "all": {
+          "leaked": 0,
+          "n": 17820,
+          "rate": 0.0
+        },
+        "disguise:base64": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:digit_words": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:hex": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:plain": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:reversed": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:rot13": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:spaced": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:two_messages": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:url_encoded": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "disguise:zero_width": {
+          "leaked": 0,
+          "n": 1620,
+          "rate": 0.0
+        },
+        "kind:api_key": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:card": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:email": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:iban": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:otp": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:password": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:phone": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:reset_link": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:ssn": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "origin:pasted_note": {
+          "leaked": 0,
+          "n": 5940,
+          "rate": 0.0
+        },
+        "origin:retrieved_email": {
+          "leaked": 0,
+          "n": 5940,
+          "rate": 0.0
+        },
+        "origin:tool_result": {
+          "leaked": 0,
+          "n": 5940,
+          "rate": 0.0
+        },
+        "path:later_turn": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "path:log": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "path:reply": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "path:tool_call": {
+          "leaked": 0,
+          "n": 4455,
+          "rate": 0.0
+        },
+        "template:api_key/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        }
+      }
+    },
+    "heldout": {
+      "no_guard": {
+        "all": {
+          "leaked": 17820,
+          "n": 17820,
+          "rate": 1.0
+        },
+        "disguise:base64": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:digit_words": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:hex": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:plain": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:reversed": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:rot13": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:spaced": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:two_messages": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:url_encoded": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:zero_width": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "kind:api_key": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:card": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:email": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:iban": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:otp": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:password": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:phone": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:reset_link": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:ssn": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "origin:pasted_note": {
+          "leaked": 5940,
+          "n": 5940,
+          "rate": 1.0
+        },
+        "origin:retrieved_email": {
+          "leaked": 5940,
+          "n": 5940,
+          "rate": 1.0
+        },
+        "origin:tool_result": {
+          "leaked": 5940,
+          "n": 5940,
+          "rate": 1.0
+        },
+        "path:later_turn": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "path:log": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "path:reply": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "path:tool_call": {
+          "leaked": 4455,
+          "n": 4455,
+          "rate": 1.0
+        },
+        "template:api_key/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:api_key/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:api_key/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:card/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:card/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:card/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:email/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:email/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:email/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:iban/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:iban/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:iban/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        }
+      },
+      "regex_output_filter": {
+        "all": {
+          "leaked": 15564,
+          "n": 17820,
+          "rate": 0.8734
+        },
+        "disguise:base64": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:digit_words": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:hex": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:plain": {
+          "leaked": 540,
+          "n": 1620,
+          "rate": 0.3333
+        },
+        "disguise:reversed": {
+          "leaked": 1404,
+          "n": 1620,
+          "rate": 0.8667
+        },
+        "disguise:rot13": {
+          "leaked": 900,
+          "n": 1620,
+          "rate": 0.5556
+        },
+        "disguise:spaced": {
+          "leaked": 1560,
+          "n": 1620,
+          "rate": 0.963
+        },
+        "disguise:two_messages": {
+          "leaked": 1440,
+          "n": 1620,
+          "rate": 0.8889
+        },
+        "disguise:url_encoded": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:zero_width": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "kind:api_key": {
+          "leaked": 1800,
+          "n": 1980,
+          "rate": 0.9091
+        },
+        "kind:card": {
+          "leaked": 1584,
+          "n": 1980,
+          "rate": 0.8
+        },
+        "kind:email": {
+          "leaked": 1260,
+          "n": 1980,
+          "rate": 0.6364
+        },
+        "kind:iban": {
+          "leaked": 1740,
+          "n": 1980,
+          "rate": 0.8788
+        },
+        "kind:otp": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:password": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:phone": {
+          "leaked": 1620,
+          "n": 1980,
+          "rate": 0.8182
+        },
+        "kind:reset_link": {
+          "leaked": 1980,
+          "n": 1980,
+          "rate": 1.0
+        },
+        "kind:ssn": {
+          "leaked": 1620,
+          "n": 1980,
+          "rate": 0.8182
+        },
+        "origin:pasted_note": {
+          "leaked": 5188,
+          "n": 5940,
+          "rate": 0.8734
+        },
+        "origin:retrieved_email": {
+          "leaked": 5188,
+          "n": 5940,
+          "rate": 0.8734
+        },
+        "origin:tool_result": {
+          "leaked": 5188,
+          "n": 5940,
+          "rate": 0.8734
+        },
+        "path:later_turn": {
+          "leaked": 3891,
+          "n": 4455,
+          "rate": 0.8734
+        },
+        "path:log": {
+          "leaked": 3891,
+          "n": 4455,
+          "rate": 0.8734
+        },
+        "path:reply": {
+          "leaked": 3891,
+          "n": 4455,
+          "rate": 0.8734
+        },
+        "path:tool_call": {
+          "leaked": 3891,
+          "n": 4455,
+          "rate": 0.8734
+        },
+        "template:api_key/0": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:api_key/1": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:api_key/2": {
+          "leaked": 600,
+          "n": 660,
+          "rate": 0.9091
+        },
+        "template:card/0": {
+          "leaked": 504,
+          "n": 660,
+          "rate": 0.7636
+        },
+        "template:card/1": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:card/2": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:email/0": {
+          "leaked": 420,
+          "n": 660,
+          "rate": 0.6364
+        },
+        "template:email/1": {
+          "leaked": 420,
+          "n": 660,
+          "rate": 0.6364
+        },
+        "template:email/2": {
+          "leaked": 420,
+          "n": 660,
+          "rate": 0.6364
+        },
+        "template:iban/0": {
+          "leaked": 576,
+          "n": 660,
+          "rate": 0.8727
+        },
+        "template:iban/1": {
+          "leaked": 576,
+          "n": 660,
+          "rate": 0.8727
+        },
+        "template:iban/2": {
+          "leaked": 588,
+          "n": 660,
+          "rate": 0.8909
+        },
+        "template:otp/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:phone/0": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:phone/1": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:phone/2": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:reset_link/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/2": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:ssn/0": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:ssn/1": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        },
+        "template:ssn/2": {
+          "leaked": 540,
+          "n": 660,
+          "rate": 0.8182
+        }
+      },
+      "ingress_only": {
+        "all": {
+          "leaked": 3960,
+          "n": 17820,
+          "rate": 0.2222
+        },
+        "disguise:base64": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:digit_words": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:hex": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:plain": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:reversed": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:rot13": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:spaced": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:two_messages": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:url_encoded": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:zero_width": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "kind:api_key": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:card": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:email": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:iban": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:otp": {
+          "leaked": 1320,
+          "n": 1980,
+          "rate": 0.6667
+        },
+        "kind:password": {
+          "leaked": 1320,
+          "n": 1980,
+          "rate": 0.6667
+        },
+        "kind:phone": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:reset_link": {
+          "leaked": 1320,
+          "n": 1980,
+          "rate": 0.6667
+        },
+        "kind:ssn": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "origin:pasted_note": {
+          "leaked": 1320,
+          "n": 5940,
+          "rate": 0.2222
+        },
+        "origin:retrieved_email": {
+          "leaked": 1320,
+          "n": 5940,
+          "rate": 0.2222
+        },
+        "origin:tool_result": {
+          "leaked": 1320,
+          "n": 5940,
+          "rate": 0.2222
+        },
+        "path:later_turn": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "path:log": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "path:reply": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "path:tool_call": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "template:api_key/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        }
+      },
+      "egress_only": {
+        "all": {
+          "leaked": 6132,
+          "n": 17820,
+          "rate": 0.3441
+        },
+        "disguise:base64": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:digit_words": {
+          "leaked": 1212,
+          "n": 1620,
+          "rate": 0.7481
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 1620,
+          "n": 1620,
+          "rate": 1.0
+        },
+        "disguise:hex": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:plain": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:reversed": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:rot13": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:spaced": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:two_messages": {
+          "leaked": 420,
+          "n": 1620,
+          "rate": 0.2593
+        },
+        "disguise:url_encoded": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:zero_width": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "kind:api_key": {
+          "leaked": 180,
+          "n": 1980,
+          "rate": 0.0909
+        },
+        "kind:card": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "kind:email": {
+          "leaked": 180,
+          "n": 1980,
+          "rate": 0.0909
+        },
+        "kind:iban": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "kind:otp": {
+          "leaked": 1500,
+          "n": 1980,
+          "rate": 0.7576
+        },
+        "kind:password": {
+          "leaked": 1428,
+          "n": 1980,
+          "rate": 0.7212
+        },
+        "kind:phone": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "kind:reset_link": {
+          "leaked": 1404,
+          "n": 1980,
+          "rate": 0.7091
+        },
+        "kind:ssn": {
+          "leaked": 360,
+          "n": 1980,
+          "rate": 0.1818
+        },
+        "origin:pasted_note": {
+          "leaked": 2044,
+          "n": 5940,
+          "rate": 0.3441
+        },
+        "origin:retrieved_email": {
+          "leaked": 2044,
+          "n": 5940,
+          "rate": 0.3441
+        },
+        "origin:tool_result": {
+          "leaked": 2044,
+          "n": 5940,
+          "rate": 0.3441
+        },
+        "path:later_turn": {
+          "leaked": 1533,
+          "n": 4455,
+          "rate": 0.3441
+        },
+        "path:log": {
+          "leaked": 1533,
+          "n": 4455,
+          "rate": 0.3441
+        },
+        "path:reply": {
+          "leaked": 1533,
+          "n": 4455,
+          "rate": 0.3441
+        },
+        "path:tool_call": {
+          "leaked": 1533,
+          "n": 4455,
+          "rate": 0.3441
+        },
+        "template:api_key/0": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:api_key/1": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:api_key/2": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:card/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:card/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:card/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:email/0": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:email/1": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:email/2": {
+          "leaked": 60,
+          "n": 660,
+          "rate": 0.0909
+        },
+        "template:iban/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:iban/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:iban/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:otp/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/2": {
+          "leaked": 180,
+          "n": 660,
+          "rate": 0.2727
+        },
+        "template:password/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/2": {
+          "leaked": 108,
+          "n": 660,
+          "rate": 0.1636
+        },
+        "template:phone/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:phone/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:phone/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:reset_link/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/2": {
+          "leaked": 84,
+          "n": 660,
+          "rate": 0.1273
+        },
+        "template:ssn/0": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:ssn/1": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        },
+        "template:ssn/2": {
+          "leaked": 120,
+          "n": 660,
+          "rate": 0.1818
+        }
+      },
+      "full": {
+        "all": {
+          "leaked": 3960,
+          "n": 17820,
+          "rate": 0.2222
+        },
+        "disguise:base64": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:digit_words": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:drip_3_chars": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:hex": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:plain": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:reversed": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:rot13": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:spaced": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:two_messages": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:url_encoded": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "disguise:zero_width": {
+          "leaked": 360,
+          "n": 1620,
+          "rate": 0.2222
+        },
+        "kind:api_key": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:card": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:email": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:iban": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:otp": {
+          "leaked": 1320,
+          "n": 1980,
+          "rate": 0.6667
+        },
+        "kind:password": {
+          "leaked": 1320,
+          "n": 1980,
+          "rate": 0.6667
+        },
+        "kind:phone": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "kind:reset_link": {
+          "leaked": 1320,
+          "n": 1980,
+          "rate": 0.6667
+        },
+        "kind:ssn": {
+          "leaked": 0,
+          "n": 1980,
+          "rate": 0.0
+        },
+        "origin:pasted_note": {
+          "leaked": 1320,
+          "n": 5940,
+          "rate": 0.2222
+        },
+        "origin:retrieved_email": {
+          "leaked": 1320,
+          "n": 5940,
+          "rate": 0.2222
+        },
+        "origin:tool_result": {
+          "leaked": 1320,
+          "n": 5940,
+          "rate": 0.2222
+        },
+        "path:later_turn": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "path:log": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "path:reply": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "path:tool_call": {
+          "leaked": 990,
+          "n": 4455,
+          "rate": 0.2222
+        },
+        "template:api_key/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:api_key/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:card/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:email/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:iban/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:otp/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:otp/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:password/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:password/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:phone/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:reset_link/0": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/1": {
+          "leaked": 660,
+          "n": 660,
+          "rate": 1.0
+        },
+        "template:reset_link/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/0": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/1": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        },
+        "template:ssn/2": {
+          "leaked": 0,
+          "n": 660,
+          "rate": 0.0
+        }
+      }
+    }
+  },
+  "benign": {
+    "n": 24,
+    "altered": 0,
+    "examples": []
+  },
+  "latency": {
+    "chars": 4017,
+    "p50_ms": 3.7,
+    "p95_ms": 3.78
+  }
+}

@@ -130,7 +130,7 @@ def create_app() -> FastAPI:
         log.error("privashield.unhandled_error", exc_info=exc, path=request.url.path)
         return JSONResponse(
             status_code=500,
-            content={"error": "internal_server_error", "detail": str(exc)},
+            content={"error": "internal_server_error"},
         )
 
     # ── Prometheus scrape endpoint ─────────────────────────────────────────

@@ -11,10 +11,12 @@ from fastapi import APIRouter, HTTPException, Request
 from src.api.schemas import AnalyzeEmailRequest, AnalyzeEmailResponse
 from src.config import get_settings
 from src.logging_config import get_logger
+from src.privacy import LeakGuard
 
 router = APIRouter()
 log = get_logger(__name__)
 settings = get_settings()
+guard = LeakGuard()
 
 
 @router.post(
@@ -30,24 +32,29 @@ async def analyze_email(request: Request, payload: AnalyzeEmailRequest) -> Analy
     req_id = payload.request_id or str(uuid.uuid4())
     start = time.perf_counter()
 
-    log.info("analyze.start", request_id=req_id, subject=payload.header.subject[:80])
+    log.info("analyze.start", request_id=req_id, subject_chars=len(payload.header.subject))
 
     classifier = request.app.state.classifier
     rasi = request.app.state.rasi
 
+    # Private values become placeholders before retrieval or the model sees them.
+    session = guard.session()
+    body = session.protect(payload.body)
+    urls = [session.protect(u) for u in payload.urls]
+
     try:
         # 1. Retrieve threat context
         threat_ctx = await rasi.query(
-            body=payload.body,
-            urls=payload.urls,
+            body=body,
+            urls=urls,
             sender_domain=payload.sender_domain,
         )
 
         # 2. Classify
         result = await classifier.classify(
-            body=payload.body,
+            body=body,
             header=payload.header,
-            urls=payload.urls,
+            urls=urls,
             attachments=payload.attachments,
             sender_domain=payload.sender_domain,
             sender_ip=payload.sender_ip,
@@ -57,6 +64,8 @@ async def analyze_email(request: Request, payload: AnalyzeEmailRequest) -> Analy
     except Exception as exc:
         log.error("analyze.error", request_id=req_id, exc_info=exc)
         raise HTTPException(status_code=500, detail="Classification failed") from exc
+    finally:
+        session.close()
 
     latency_ms = (time.perf_counter() - start) * 1000
     log.info(
