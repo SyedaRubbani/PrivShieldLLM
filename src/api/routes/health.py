@@ -5,6 +5,7 @@ import platform
 import time
 
 from fastapi import APIRouter, Request
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 
 from src.config import get_settings
@@ -50,7 +51,7 @@ async def ready(request: Request):
     )
 
 
-from fastapi.responses import HTMLResponse
+
 
 @router.get("/", response_class=HTMLResponse, include_in_schema=False)
 async def homepage():
@@ -68,17 +69,17 @@ p{color:#94a3b8}
 </style></head>
 <body>
 <h1>PrivaShield</h1>
-<p>Privacy-Preserving Federated AI Platform for Phishing and BEC Detection</p>
+<p>Privacy-Preserving AI Platform for Phishing and BEC Detection</p>
 <div>
 <span class="badge">TinyLlama-1.1B + PEFT LoRA</span>
-<span class="badge">Flower FedProx + SecAgg+</span>
+<span class="badge">LeakGuard leak prevention</span>
 <span class="badge">Opacus DP-SGD</span>
 <span class="badge">FAISS HNSW RASI Engine</span>
 </div>
 <div class="grid">
 <div class="card"><h3>Detection Heads</h3><p>Phishing - BEC - Spoofing - Urgency - Credential Harvesting</p></div>
 <div class="card"><h3>Performance</h3><p>F1 &gt; 0.92 - Latency &lt; 100ms - FPR &lt; 2%</p></div>
-<div class="card"><h3>Privacy</h3><p>Differential Privacy - Federated Learning - No raw email transmission</p></div>
+<div class="card"><h3>Privacy</h3><p>Private values are replaced before analysis and kept out of logs</p></div>
 <div class="card"><h3>Intelligence</h3><p>MITRE ATT&CK - MISP - OpenPhish - PhishTank - AbuseIPDB</p></div>
 </div>
 <p><span class="green">&#x25CF;</span> Live - Demo Mode - v1.0.0</p>

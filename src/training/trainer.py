@@ -14,10 +14,8 @@ from __future__ import annotations
 
 import argparse
 import dataclasses
-import os
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Optional
 
 from src.logging_config import get_logger
 
@@ -65,7 +63,7 @@ class TrainingConfig:
 def focal_loss(logits, targets, gamma: float = 2.0):
     """Focal loss for class-imbalanced binary classification."""
     import torch
-    import torch.nn.functional as F
+    import torch.nn.functional as F  # noqa: N812
     bce = F.binary_cross_entropy_with_logits(logits, targets, reduction="none")
     pt = torch.exp(-bce)
     return ((1 - pt) ** gamma * bce).mean()
@@ -74,7 +72,7 @@ def focal_loss(logits, targets, gamma: float = 2.0):
 def contrastive_loss(anchor, positive, negative, margin: float = 0.5):
     """Triplet contrastive loss for urgency detection."""
     import torch
-    import torch.nn.functional as F
+    import torch.nn.functional as F  # noqa: N812
     pos_dist = F.pairwise_distance(anchor, positive)
     neg_dist = F.pairwise_distance(anchor, negative)
     return torch.clamp(pos_dist - neg_dist + margin, min=0.0).mean()
@@ -82,8 +80,8 @@ def contrastive_loss(anchor, positive, negative, margin: float = 0.5):
 
 def build_lora_model(config: TrainingConfig):
     """Load TinyLlama and inject LoRA adapters."""
-    from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import LoraConfig, TaskType, get_peft_model
+    from transformers import AutoModelForCausalLM, AutoTokenizer
 
     log.info("trainer.loading_base_model", model=config.model_name)
     tokenizer = AutoTokenizer.from_pretrained(config.model_name)

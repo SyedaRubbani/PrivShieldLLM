@@ -52,10 +52,9 @@ class EmailThreatClassifier:
 
     def _load_models(self) -> None:
         """Load models in a thread pool to avoid blocking the event loop."""
-        import torch
-        from transformers import AutoTokenizer
         from peft import PeftConfig  # noqa: F401
         from sentence_transformers import SentenceTransformer
+        from transformers import AutoTokenizer
 
         log.info("classifier.loading_models", model=self.settings.model_name)
 
@@ -143,7 +142,6 @@ class EmailThreatClassifier:
         sender_domain: str,
     ) -> dict[str, float]:
         """Run embedding extraction and task head inference (thread-safe)."""
-        import torch
 
         # Body embedding
         body_emb = self._sentence_model.encode(body[:512], convert_to_numpy=True)

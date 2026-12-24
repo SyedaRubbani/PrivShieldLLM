@@ -153,7 +153,6 @@ class EvaluationRunner:
             return self._demo_accuracy()
 
         # Production: load held-out test set, run classifier, compute metrics
-        from sklearn.metrics import f1_score, roc_auc_score, confusion_matrix
         # ... load test data, run predictions, compute per-head metrics
         return []
 
@@ -206,8 +205,7 @@ class EvaluationRunner:
 
     async def evaluate_latency(self) -> LatencyMetrics:
         """Time N inference requests and compute percentiles."""
-        from src.api.schemas import EmailHeaderSchema, ThreatScoreSchema
-        from src.api.schemas import ThreatContextSchema
+        from src.api.schemas import EmailHeaderSchema, ThreatContextSchema
 
         dummy_ctx = ThreatContextSchema(
             ttp_ids=[], ioc_matches=[], campaign="", feed_source="", confidence=0.0

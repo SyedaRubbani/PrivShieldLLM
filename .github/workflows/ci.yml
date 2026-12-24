@@ -105,10 +105,23 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check that a deployment URL is configured
+        id: target
+        env:
+          URL: ${{ secrets.RAILWAY_PUBLIC_URL }}
+        run: |
+          if [ -n "$URL" ]; then
+            echo "set=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::RAILWAY_PUBLIC_URL is not set, so the live smoke test was skipped"
+          fi
+
       - name: Wait for Railway deploy
+        if: steps.target.outputs.set == 'true'
         run: sleep 30
 
       - name: Health check
+        if: steps.target.outputs.set == 'true'
         run: |
           curl -sf ${{ secrets.RAILWAY_PUBLIC_URL }}/health | python3 -c "
           import sys, json
@@ -118,6 +131,7 @@ jobs:
           "
 
       - name: Classify sample phishing email
+        if: steps.target.outputs.set == 'true'
         run: |
           python3 scripts/smoke_test.py \
             --url "${{ secrets.RAILWAY_PUBLIC_URL }}"

@@ -168,7 +168,7 @@ class NoGuard(RegexOutputFilter):
 
 class Guarded:
     def __init__(self, ingress=True, egress=True):
-        self.s = LeakGuard().session(ingress=ingress, egress=egress)
+        self.s = LeakGuard({("http_post", "body"): set()}).session(ingress=ingress, egress=egress)
 
     def protect(self, t): return self.s.protect(t)
 

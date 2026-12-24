@@ -1,5 +1,6 @@
 """Unit tests for AdversarialDefenseLayer."""
 import pytest
+
 from src.defense.layer import AdversarialDefenseLayer
 
 

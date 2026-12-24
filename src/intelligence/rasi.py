@@ -9,10 +9,7 @@ Refresh: every 15 minutes via background task
 from __future__ import annotations
 
 import asyncio
-import json
-import time
 from datetime import datetime, timezone
-from typing import Any
 
 import httpx
 import numpy as np
@@ -178,10 +175,10 @@ class RASIEngine:
         faiss.normalize_L2(q_emb)
 
         async with self._lock:
-            D, I = self._index.search(q_emb, 10)
+            distances, indices = self._index.search(q_emb, 10)
 
-        hits = [self._records[i] for i in I[0] if i < len(self._records)]
-        scores = D[0]
+        hits = [self._records[i] for i in indices[0] if i < len(self._records)]
+        scores = distances[0]
 
         ttps = [h["id"] for h in hits if h["type"] == "ttp"][:3]
         iocs = [h["id"] for h in hits if h["type"] in ("url", "ip")][:5]

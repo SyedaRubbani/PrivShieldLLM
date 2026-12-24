@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import re
 
 from src.api.schemas import AttachmentMetaSchema, EmailHeaderSchema, ThreatScoreSchema
 from src.config import Settings
@@ -29,12 +30,16 @@ _SUSPICIOUS_TLDS = [".xyz", ".tk", ".ml", ".ga", ".cf", ".gq"]
 _DANGEROUS_EXTS = [".exe", ".js", ".vbs", ".ps1", ".hta", ".xlsm", ".docm"]
 
 
+_NONCE = re.compile(r":[0-9a-f]{0,12}(?:\]\]|$)")
+
+
 def _sigmoid(x: float) -> float:
     return 1.0 / (1.0 + math.exp(-x))
 
 
 def _stable_hash(text: str) -> float:
     """Deterministic float in [0, 1) from text hash — adds realistic variance."""
+    text = _NONCE.sub("]]", text)  # placeholders differ per session, scores must not
     h = int(hashlib.sha256(text.encode()).hexdigest()[:8], 16)
     return (h % 10000) / 10000.0
 
@@ -75,7 +80,7 @@ class MockEmailThreatClassifier:
         )
         high_entropy = any(a.entropy > 7.0 for a in attachments)
 
-        noise = _stable_hash(body[:64] + header.from_address) * 0.05
+        noise = _stable_hash(_NONCE.sub("]]", body)[:64] + header.from_address) * 0.05
 
         phishing = _sigmoid(
             urgency_hits * 0.9 + cred_hits * 1.2 + (1.5 if suspicious_url else 0)

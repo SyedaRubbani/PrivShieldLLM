@@ -133,11 +133,25 @@ class Session:
         return self._check(text)
 
     def tool_call(self, tool: str, args: Mapping[str, str]) -> tuple[Decision, dict[str, str]]:
-        """Check each argument. One bad argument blocks the whole call."""
+        """Check each argument. One bad argument blocks the whole call.
+
+        Fails closed: tools and arguments missing from the policy, arguments
+        that are not text, and private values never seen by this session.
+        """
         self._check_open()
+        if all(known != tool for known, _ in self._policy):
+            return Decision("block", "", (f"unknown tool {tool}",)), {}
         ready: dict[str, str] = {}
         for name, raw in args.items():
-            allowed = self._policy.get((tool, name), set())
+            if (tool, name) not in self._policy:
+                return Decision("block", "", (f"undeclared argument {tool}.{name}",)), {}
+            if not isinstance(raw, str):
+                return Decision("block", "", (f"{tool}.{name} is not text",)), {}
+            allowed = self._policy[(tool, name)]
+            # A value the session never saw was invented or smuggled in.
+            for m in detect(clean(raw)):
+                if _canon(m.value) not in self._entries:
+                    return Decision("block", "", (f"unknown {m.kind} in {tool}.{name}",)), {}
             decision = self._check(raw, allowed)
             if decision.action != "allow":
                 return Decision("block", "", decision.reasons), {}
@@ -226,8 +240,8 @@ class Session:
 class LeakGuard:
     """Creates sessions that share one tool policy.
 
-    tool_policy maps (tool, argument) to the kinds of value it may receive.
-    Anything not listed is denied.
+    tool_policy maps (tool, argument) to the kinds of private value it may
+    receive; an empty set means ordinary text only. Anything not listed is denied.
     """
 
     def __init__(self, tool_policy: Mapping[tuple[str, str], set[str]] | None = None,
@@ -247,7 +261,7 @@ def scrub(value: object) -> object:
             text = f"{text[:m.start]}[{m.kind}]{text[m.end:]}"
         return text
     if isinstance(value, Mapping):
-        return {k: scrub(v) for k, v in value.items()}
+        return {scrub(k): scrub(v) for k, v in value.items()}
     if isinstance(value, (list, tuple)):
         return [scrub(v) for v in value]
     return value

@@ -1,5 +1,6 @@
 """Unit tests for MockEmailThreatClassifier."""
 import pytest
+
 from src.api.schemas import AttachmentMetaSchema, EmailHeaderSchema, ThreatContextSchema
 from src.config import Settings
 from src.core.mock_classifier import MockEmailThreatClassifier

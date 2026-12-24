@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from src.api.schemas import ThreatContextSchema, ThreatScoreSchema
+from src.api.schemas import ThreatScoreSchema
 
 
 @dataclass

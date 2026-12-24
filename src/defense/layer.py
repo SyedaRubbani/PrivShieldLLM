@@ -19,10 +19,7 @@ _HOMOGLYPH_MAP: dict[str, str] = {
     "а": "a", "е": "e", "о": "o", "р": "p", "с": "c",  # Cyrillic lookalikes
     "і": "i", "ї": "i", "ѕ": "s",
     "ℕ": "N", "ℤ": "Z", "ℚ": "Q", "ℝ": "R", "ℂ": "C",
-    "\u0435": "e",  # Cyrillic е
-    "\u043e": "o",  # Cyrillic о
-    "\u0440": "p",  # Cyrillic р
-    "ｐ": "p", "ａ": "a", "ｙ": "y", "ｐ": "p",  # Fullwidth
+    "ｐ": "p", "ａ": "a", "ｙ": "y",  # Fullwidth
 }
 
 # ── Zero-width / invisible characters ─────────────────────────────────────────

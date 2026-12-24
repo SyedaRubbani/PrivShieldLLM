@@ -95,6 +95,8 @@ _RULES = [
     ("SSN", re.compile(r"(?<![\w-])(?!000|666|9)\d{3}-(?!00)\d{2}-(?!0000)\d{4}(?![\w-])"), 0, None),
     # Unlabelled but shaped like a generated password.
     ("SECRET", re.compile(r"(?<!\S)([^\s\"'`<>]{8,64})(?!\S)"), 1, _strong_password),
+    ("TAX_ID", re.compile(r"\b[A-Z]{3}[ABCFGHLJPT][A-Z]\d{4}[A-Z]\b"), 0, None),  # India PAN
+    ("PHONE", re.compile(r"(?<![\w+-])[6-9]\d{4}[ -]\d{5}(?![\w-])"), 0, None),  # India mobile
     ("PHONE", re.compile(
         r"(?<![\w+-])(?:\+\d{1,3}[ .-]?(?:\(?\d{1,5}\)?[ .-]?){2,5}\d{2,4}|"
         r"\(\d{3}\) ?\d{3}[ .-]\d{4})(?![\w-])"), 0, _phone),

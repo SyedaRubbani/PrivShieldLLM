@@ -13,6 +13,7 @@ from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 from fastapi import FastAPI, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from prometheus_client import (
@@ -22,9 +23,9 @@ from prometheus_client import (
     generate_latest,
 )
 
+from src.api.routes import analyze, federation, health, intelligence
 from src.config import get_settings
 from src.logging_config import configure_logging, get_logger
-from src.api.routes import analyze, health, federation, intelligence
 
 settings = get_settings()
 configure_logging(settings.log_level)
@@ -123,6 +124,12 @@ def create_app() -> FastAPI:
             status=str(response.status_code),
         ).inc()
         return response
+
+    # ── Validation errors: say what is wrong without repeating the input ───
+    @app.exception_handler(RequestValidationError)
+    async def validation_error_handler(request: Request, exc: RequestValidationError):
+        detail = [{"type": e["type"], "loc": e["loc"], "msg": e["msg"]} for e in exc.errors()]
+        return JSONResponse(status_code=422, content={"detail": detail})
 
     # ── Global exception handler ───────────────────────────────────────────
     @app.exception_handler(Exception)

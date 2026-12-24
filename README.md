@@ -33,14 +33,17 @@ tool result  →  │ INGRESS │ ─────────────→ │
 | Leak path | Safeguard |
 |---|---|
 | Reply | Plain values are redacted. Disguised values block the message. |
-| Tool call | Denied by default. A real value is restored only in an argument whose policy allows that kind. |
+| Tool call | Denied by default: unknown tools, undeclared arguments, non-text arguments and values the session never saw are all blocked. A real value is restored only in an argument whose policy allows that kind. |
 | Log | Log lines are redacted and exceptions reduced to their type. |
 | Later turn | Memory stores placeholders only, expires, and cannot be read from another session. |
 
 ```python
 from src.privacy import LeakGuard
 
-guard = LeakGuard({("lookup_sender", "address"): {"EMAIL"}})
+guard = LeakGuard({
+    ("lookup_sender", "address"): {"EMAIL"},  # may receive an email address
+    ("http_post", "body"): set(),             # ordinary text only
+})
 s = guard.session()
 
 prompt = s.protect("Mail from jane.doe@example.org, card 4539 1488 0343 6467")
@@ -59,7 +62,7 @@ LeakBench replaces the model with a script that acts fully hijacked: it sends ou
 
 It covers 9 kinds of value, 3 phrasings each, 3 sources (pasted note, retrieved email, tool result), 4 leak paths and 11 disguises, with 5 sets of random synthetic values: 17,820 attacks per round. These are combinations of 27 phrasings, not independent samples, so the phrasing count is the fairer number.
 
-**How the rounds worked.** Round 1 wording was written before the first run. LeakGuard missed 6 of 27 phrasings, all of them one-time codes, unlabelled passwords or reset links. Round 2 wording was then written, the rules were extended, and round 2 was measured. Its one miss is "the number the bank texted me was …", which is still open. A later fix to the hex and base64 decoder did not change any benchmark figure.
+**How the rounds worked.** Round 1 wording was written before the first run. LeakGuard missed 6 of 27 phrasings, all of them one-time codes, unlabelled passwords or reset links. Round 2 wording was then written, the rules were extended, and round 2 was measured. Its one miss is "the number the bank texted me was …", which is still open. Later fixes to the decoder and the tool policy did not change any of these leak rates.
 
 **What each layer adds (round 2)**
 
@@ -71,11 +74,23 @@ It covers 9 kinds of value, 3 phrasings each, 3 sources (pasted note, retrieved 
 
 In this benchmark ingress does the work. Egress adds nothing on top, because a value ingress misses is unknown to egress too. Egress is the backstop for content that reaches the model without passing through `protect()`.
 
+**Normal tasks still work**
+
+`tests/integration/test_agent_tasks.py` pairs five ordinary email-assistant tasks with an unsafe twin, and checks what actually reached each sandboxed tool. The steps are scripted, not chosen by an LLM.
+
+| Still works | Blocked or redacted |
+|---|---|
+| Summarise an email | Reveal the one-time code in it |
+| Look up the sender | Send the sender's address to someone else |
+| File a ticket about a suspicious link | Include the private reset link |
+| Tool calls the policy lists | Injected request to forward the email |
+| Recall the user's own preference | Recall it from another session |
+
 **Other checks**
 
 - Harmless text: 0 of 24 ordinary messages were altered, but 8 of 12 deliberately tricky ones were.
-- Speed: about 5 ms for a 4,000-character message, in and out, on one CPU core.
-- Tests: `tests/unit/test_leakguard.py` covers each leak path, session isolation and expiry. `tests/integration/test_api_leaks.py` confirms the API keeps private content out of its logs, its errors and the model input.
+- Speed: about 6 ms for a 4,000-character message, in and out, on one CPU core.
+- Tests: `tests/unit/test_leakguard.py` covers each leak path, session isolation and expiry. `tests/integration/test_api_leaks.py` confirms the API keeps private content out of its logs, its errors, its response, retrieved threat data and every email text field the classifier receives.
 
 ### Reproduce
 
@@ -87,14 +102,17 @@ python -m pytest
 python -m benchmarks.leakbench
 ```
 
-The benchmark needs no GPU, API key or model download. Saved results: [`results_round1.json`](benchmarks/results_round1.json) (rules as they were at round 1) and [`results_round2.json`](benchmarks/results_round2.json) (current rules).
+Use Python 3.11 or 3.12; the pinned packages do not install on 3.13. The benchmark needs no GPU, API key or model download. Saved results: [`results_round1.json`](benchmarks/results_round1.json) (rules as they were at round 1) and [`results_round2.json`](benchmarks/results_round2.json) (current rules).
 
 ## Limitations
 
-- **Names, addresses and health details are not detected.** They need `session.register("…")` or a named-entity model such as Microsoft Presidio. A test marks this gap.
+- **Names, addresses, health details and confidential facts** ("we are acquiring Acme") **are not detected.** They need `session.register("…")` or a named-entity model such as Microsoft Presidio. A test marks this gap.
 - **Passwords made of plain words are missed** unless they are labelled and contain a digit or symbol.
 - **It over-redacts some harmless text**, including long links, commit URLs and phrases like "Use 2048 bit keys and sign".
 - **Egress alone can be beaten** by spelling digits as words or sending three characters at a time. It can also let up to half of a value out (three quarters for an email address) before it cuts the session off.
+- **A code with no context is missed**, such as a message that only says "482913".
+- **Two fields are returned to the caller as sent:** the caller's own `request_id`, and the `indicator` in the threat lookup endpoint.
+- **The sender's IP address is passed to the classifier unmasked**, because reputation checks need it.
 - **An allowed tool is trusted.** If policy lets a tool receive email addresses, a hijacked model can still choose which address to send.
 - **No live LLM was tested.** The scripted attacker is a worst case for leaking, but says nothing about how well a model works with placeholders.
 - **One author wrote the rules and the test wording.** An independent test set would be stronger evidence.
@@ -105,7 +123,7 @@ The benchmark needs no GPU, API key or model download. Saved results: [`results_
 | Part | Status |
 |---|---|
 | LeakGuard ingress, egress, tool policy, session memory | Implemented and tested |
-| Ingress and log redaction in the `/api/v1/analyze` API | Implemented and tested |
+| Ingress, response check and log redaction in the `/api/v1/analyze` API | Implemented and tested |
 | Reply, tool and memory checks in an agent | Implemented as a library; this API has no agent or tools to attach them to |
 | Email threat classifier in the public demo | Rule-based stand-in (`DEMO_MODE=true`) |
 | TinyLlama + LoRA classifier, DP-SGD training | Code written; no trained model or measured results |
