@@ -101,3 +101,45 @@ async def test_validation_errors_do_not_repeat_the_input():
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
         response = await client.post("/api/v1/analyze", json={"body": {"x": CARD}})
     assert response.status_code == 422 and CARD not in response.text
+
+
+@pytest.mark.parametrize("item", [
+    {"filename": "jane.doe@example.org"},
+    {"filename": "jane.doe@example.org.exe"},
+    {"filename": "jane@example.zip"},
+    {"filename": "a.pdf", "mime_type": "jane.doe@example.org"},
+    {"filename": "a.pdf", "sha256": "jane.doe@example.org"},
+])
+async def test_attachment_metadata_is_protected(monkeypatch, item):
+    seen = []
+    async with app.router.lifespan_context(app):
+        classify = app.state.classifier.classify
+
+        async def spy(**kwargs):
+            seen.append(kwargs["attachments"][0])
+            return await classify(**kwargs)
+
+        monkeypatch.setattr(app.state.classifier, "classify", spy)
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            response = await client.post("/api/v1/analyze", json={**PAYLOAD, "attachments": [item]})
+    assert response.status_code == 200
+    assert "jane" not in str(seen)
+    if item["filename"].endswith(".exe"):
+        assert seen[0].filename.endswith(".exe")
+
+
+async def test_unexpected_verdict_is_refused(monkeypatch):
+    async with app.router.lifespan_context(app):
+        classify = app.state.classifier.classify
+
+        async def bad(**kwargs):
+            result = await classify(**kwargs)
+            result.verdict = "jane.doe@example.org"
+            return result
+
+        monkeypatch.setattr(app.state.classifier, "classify", bad)
+        transport = httpx.ASGITransport(app=app)
+        async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+            response = await client.post("/api/v1/analyze", json=PAYLOAD)
+    assert response.status_code == 500 and "jane" not in response.text

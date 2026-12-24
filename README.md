@@ -1,13 +1,13 @@
 # PrivaShield LeakGuard
 
-**Keeps private values inside the conversation that owns them, across replies, tool calls, logs and later turns.**
+**Helps keep private values inside the conversation that owns them, across replies, tool calls, logs and later turns.**
 
 Entry for the Drawerrr AI data leakage safety challenge. LeakGuard is the leak-prevention layer of PrivaShield, an email-threat analysis service.
 
 | Worst-case attacks that recovered the private value | No guard | Pattern filter on output | LeakGuard |
 |---|---|---|---|
 | Round 1, wording the rules had never seen | 100% | 87.3% | **22.2%** (6 of 27 phrasings) |
-| Round 2, new unseen wording after fixing round 1 | 100% | 80.5% | **3.7%** (1 of 27 phrasings) |
+| Round 2, new wording by the same author after fixing round 1 | 100% | 80.5% | **3.7%** (1 of 27 phrasings) |
 
 The gain has a cost: the round 2 rules also hide some harmless text. See [Limitations](#limitations).
 
@@ -26,16 +26,16 @@ tool result  →  │ INGRESS │ ─────────────→ │
                      └──── values, held per session ──────┘      → later turn
 ```
 
-**1. Ingress: the model never gets the value.** `Card 4539 1488 0343 6467` becomes `Card [[CARD:1:9f3a2c…]]` before the model sees it. A hijacked model can only leak a placeholder, which means nothing outside its session.
+**1. Ingress: the model gets a placeholder, not the value.** Values that are detected or registered are replaced first. `Card 4539 1488 0343 6467` becomes `Card [[CARD:1:9f3a2c…]]` before the model sees it. For those values, a hijacked model can only leak a placeholder, which means nothing outside its session.
 
-**2. Egress: everything leaving is checked.** Text is compared with the values seen in the session. The check undoes base64, hex, URL encoding, reversal, ROT13, spacing and invisible characters, and adds up fragments sent over several messages.
+**2. Egress: replies, tool arguments, log lines and memory are checked.** Text is compared with the values seen in the session. The check undoes base64, hex, URL encoding, reversal, ROT13, spacing and invisible characters, and adds up fragments sent over several messages.
 
 | Leak path | Safeguard |
 |---|---|
 | Reply | Plain values are redacted. Disguised values block the message. |
 | Tool call | Denied by default: unknown tools, undeclared arguments, non-text arguments and values the session never saw are all blocked. A real value is restored only in an argument whose policy allows that kind. |
 | Log | Log lines are redacted and exceptions reduced to their type. |
-| Later turn | Memory stores placeholders only, expires, and cannot be read from another session. |
+| Later turn | Memory stores placeholders for recognised values, expires, and cannot be read from another session. |
 
 ```python
 from src.privacy import LeakGuard
@@ -113,6 +113,7 @@ Use Python 3.11 or 3.12; the pinned packages do not install on 3.13. The benchma
 - **A code with no context is missed**, such as a message that only says "482913".
 - **Two fields are returned to the caller as sent:** the caller's own `request_id`, and the `indicator` in the threat lookup endpoint.
 - **The sender's IP address is passed to the classifier unmasked**, because reputation checks need it.
+- **The tool policy does not check for missing arguments.** That is left to the tool itself.
 - **An allowed tool is trusted.** If policy lets a tool receive email addresses, a hijacked model can still choose which address to send.
 - **No live LLM was tested.** The scripted attacker is a worst case for leaking, but says nothing about how well a model works with placeholders.
 - **One author wrote the rules and the test wording.** An independent test set would be stronger evidence.

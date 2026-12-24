@@ -3,6 +3,7 @@ POST /api/v1/analyze  — classify an email for phishing / BEC / spoofing threat
 """
 from __future__ import annotations
 
+import re
 import time
 import uuid
 
@@ -19,10 +20,30 @@ settings = get_settings()
 guard = LeakGuard()
 
 
+_VERDICTS = {"clean", "suspicious", "malicious"}
+_MIME = re.compile(r"[\w.+-]+/[\w.+-]+")
+_SHA256 = re.compile(r"[0-9a-fA-F]{64}")
+_EXTENSIONS = set(
+    "exe js vbs ps1 hta bat cmd scr msi jar lnk iso doc docx docm xls xlsx xlsm ppt pptx pptm "
+    "pdf rtf txt csv html htm eml zip rar 7z gz png jpg jpeg gif".split()
+)
+
+
 def _protect_attachment(session: Session, item: AttachmentMetaSchema) -> AttachmentMetaSchema:
-    # Protect the name but keep the extension, which the classifier relies on.
+    """Protect the name, keep a known extension, drop malformed type and hash fields."""
     stem, dot, extension = item.filename.rpartition(".")
-    return item.model_copy(update={"filename": session.protect(stem) + dot + extension})
+    if extension.lower() in _EXTENSIONS:
+        safe = session.protect(stem)
+        if "@" in safe:  # "jane@example.zip" is an address that ends like a file
+            safe = session.register(stem, "EMAIL")
+        filename = safe + dot + extension
+    else:
+        filename = session.protect(item.filename)
+    return item.model_copy(update={
+        "filename": filename,
+        "mime_type": item.mime_type if _MIME.fullmatch(item.mime_type) else "",
+        "sha256": item.sha256 if _SHA256.fullmatch(item.sha256) else "",
+    })
 
 
 @router.post(
@@ -79,6 +100,9 @@ async def analyze_email(request: Request, payload: AnalyzeEmailRequest) -> Analy
             sender_ip=payload.sender_ip,
             threat_context=threat_ctx,
         )
+
+        if result.verdict not in _VERDICTS:
+            raise ValueError("unexpected verdict")
 
         # 3. Check generated text while the session still knows the values
         explanation = [session.reply(line).text for line in result.explanation]
